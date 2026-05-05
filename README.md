@@ -1,6 +1,6 @@
 # Attendance Management System
 
-A dual-portal web-based attendance tracker for B.E. Engineering students.
+A dual-portal web-based attendance tracker for Engineering students.
 - **Student portal** — view your own attendance, subject-wise breakdown, at-risk alerts
 - **Professor portal** — mark attendance, view any student's records, class summary
 
