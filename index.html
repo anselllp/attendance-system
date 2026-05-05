@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attendance Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="page-login" class="page active">
+    <div class="login-container">
+      <div class="login-header">
+        <div class="logo"></div>
+        <h1>Attendance System</h1>
+        <p>B.E. Computer Engineering &nbsp;·&nbsp; Semester 6 &nbsp;·&nbsp; 2025–26</p>
+      </div>
+      <div class="card login-card">
+        <div class="field">
+          <label for="login-role">Login as</label>
+          <select id="login-role">
+            <option value="student">Student</option>
+            <option value="professor">Professor</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="login-user">Username / Roll No.</label>
+          <input type="text" id="login-user" placeholder="e.g. STU001 or PROF01" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" placeholder="Enter password" />
+        </div>
+        <button class="btn btn-primary" id="login-btn" onclick="doLogin()">Sign In</button>
+        <div class="error-msg" id="login-err"></div>
+        <div class="hint-box">
+          <strong>Demo Credentials</strong>
+          <table class="hint-table">
+            <tr><th>Role</th><th>Username</th><th>Password</th></tr>
+            <tr><td>Student</td><td>STU001</td><td>pass123</td></tr>
+            <tr><td>Student</td><td>STU002</td><td>pass123</td></tr>
+            <tr><td>Student</td><td>STU003</td><td>pass123</td></tr>
+            <tr><td>Professor</td><td>PROF01</td><td>prof@secure</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT PORTAL -->
+  <div id="page-student" class="page">
+    <nav class="navbar">
+      <div class="nav-left">
+        <span class="nav-logo"></span>
+        <div>
+          <div class="nav-title" id="stu-name">Student Portal</div>
+          <div class="nav-sub" id="stu-roll"></div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <span class="badge badge-student">Student</span>
+        <button class="btn btn-outline" onclick="logout()">Sign Out</button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="alert-box" id="stu-alert" style="display:none"></div>
+
+      <div class="stat-grid" id="stu-stats"></div>
+
+      <div class="card">
+        <div class="card-title">Subject-wise Attendance</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Code</th>
+                <th>Attended</th>
+                <th>Total</th>
+                <th>Attendance %</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="stu-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Recent Attendance History</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Subject</th><th>Status</th></tr>
+            </thead>
+            <tbody id="stu-history"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFESSOR PORTAL -->
+  <div id="page-prof" class="page">
+    <nav class="navbar">
+      <div class="nav-left">
+        <span class="nav-logo"></span>
+        <div>
+          <div class="nav-title">Professor Portal</div>
+          <div class="nav-sub">PROF01 &nbsp;·&nbsp; Dept. of Computer Engineering</div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <span class="badge badge-prof">Professor</span>
+        <button class="btn btn-outline" onclick="logout()">Sign Out</button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="tab-bar">
+        <button class="tab active" onclick="switchTab('mark', this)"> Mark Attendance</button>
+        <button class="tab" onclick="switchTab('view', this)"> Student Records</button>
+        <button class="tab" onclick="switchTab('summary', this)"> Class Summary</button>
+      </div>
+
+      <!-- Tab: Mark Attendance -->
+      <div class="tab-panel active" id="tab-mark">
+        <div class="card">
+          <div class="card-title">Mark Today's Attendance</div>
+          <div class="filter-row">
+            <div class="field" style="flex:1">
+              <label>Subject</label>
+              <select id="mark-subject" onchange="renderMarkTable()">
+                <option value="0">Machine Learning (CS601)</option>
+                <option value="1">Distributed Systems (CS602)</option>
+                <option value="2">Computer Networks (CS603)</option>
+                <option value="3">Software Engineering (CS604)</option>
+                <option value="4">DBMS Lab (CS605)</option>
+                <option value="5">Mini Project (CS606)</option>
+              </select>
+            </div>
+            <div class="field" style="flex:1">
+              <label>Date</label>
+              <input type="date" id="mark-date" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Roll No.</th>
+                  <th>Student Name</th>
+                  <th style="text-align:center">Present </th>
+                  <th style="text-align:center">Absent </th>
+                </tr>
+              </thead>
+              <tbody id="mark-table"></tbody>
+            </table>
+          </div>
+          <div class="save-row">
+            <button class="btn btn-primary" onclick="saveAttendance()">Save Attendance</button>
+            <button class="btn btn-outline" onclick="markAll(1)">Mark All Present</button>
+            <button class="btn btn-outline" onclick="markAll(0)">Mark All Absent</button>
+            <span class="saved-msg" id="mark-saved"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Student Records -->
+      <div class="tab-panel" id="tab-view">
+        <div class="card">
+          <div class="card-title">Student Attendance Records</div>
+          <div class="field" style="max-width:280px;margin-bottom:1.25rem">
+            <label>Select Student</label>
+            <select id="view-student" onchange="renderViewStudent()">
+              <option value="0">Kingsley Rodz (STU001)</option>
+              <option value="1">Rejoy Dcosta (STU002)</option>
+              <option value="2">Rohan Desai (STU003)</option>
+            </select>
+          </div>
+          <div class="stat-grid" id="view-student-stats" style="margin-bottom:1.25rem"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Subject</th><th>Code</th><th>Attended</th><th>Total</th><th>%</th><th>Status</th></tr>
+              </thead>
+              <tbody id="view-student-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Class Summary -->
+      <div class="tab-panel" id="tab-summary">
+        <div class="card">
+          <div class="card-title">Subject-wise Class Average</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Subject</th><th>Code</th><th>Class Average</th><th>Students Below 75%</th><th>Total Students</th></tr>
+              </thead>
+              <tbody id="summary-table"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"> Students At Risk (Below 75%)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Roll No.</th><th>Subjects At Risk</th><th>Lowest %</th></tr>
+              </thead>
+              <tbody id="risk-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
